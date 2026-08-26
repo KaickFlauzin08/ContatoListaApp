@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="ContactListApp.Views.AddContactPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#FAF9F8">
+
+    <Grid RowDefinitions="Auto,*,Auto"
+          Padding="13,20,13,18">
+
+        <!-- CABEÇALHO -->
+        <Grid Grid.Row="0"
+              HeightRequest="45"
+              ColumnDefinitions="50,*">
+
+            <!-- Botão voltar -->
+            <Border Grid.Column="0"
+                    HeightRequest="40"
+                    WidthRequest="40"
+                    StrokeThickness="0"
+                    BackgroundColor="White"
+                    StrokeShape="RoundRectangle 20"
+                    HorizontalOptions="Start"
+                    VerticalOptions="Center">
+
+                <Label Text="‹"
+                       FontSize="32"
+                       TextColor="#4B4B4B"
+                       HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"
+                       Margin="0,-3,0,0"/>
+            </Border>
+
+            <!-- Título -->
+            <Label Grid.Column="1"
+                   Text="Novo Contato"
+                   FontSize="17"
+                   FontAttributes="Bold"
+                   TextColor="#222222"
+                   HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center"
+                   Margin="-50,0,0,0"/>
+        </Grid>
+
+
+        <!-- CONTEÚDO -->
+        <ScrollView Grid.Row="1"
+                    VerticalScrollBarVisibility="Never">
+
+            <VerticalStackLayout Spacing="0">
+
+                <!-- ÍCONE -->
+                <Border HeightRequest="102"
+                        WidthRequest="102"
+                        Margin="0,15,0,24"
+                        BackgroundColor="#FFF5D8"
+                        Stroke="#FFFFFF"
+                        StrokeThickness="3"
+                        StrokeShape="RoundRectangle 51"
+                        HorizontalOptions="Center">
+
+                    <Image Source="icon_user_default" Margin="20"/>
+                </Border>
+
+
+                <!-- CARD DOS CAMPOS -->
+                <Border BackgroundColor="White"
+                        StrokeThickness="0"
+                        StrokeShape="RoundRectangle 24"
+                        Padding="17,22,17,15">
+
+                    <VerticalStackLayout Spacing="14">
+
+                        <!-- NOME -->
+                        <VerticalStackLayout Spacing="5">
+                            <Border HeightRequest="40"
+                                    BackgroundColor="White"
+                                    Stroke="#DADDE2"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 20">
+
+                                <Entry Placeholder="Nome Completo"
+                                       FontSize="13"
+                                       TextColor="#555B65"
+                                       PlaceholderColor="#858A93"
+                                       BackgroundColor="Transparent"
+                                       Margin="11,0"
+                                       ClearButtonVisibility="Never"
+                                       Text="{Binding Nome}"
+                                       />
+                            </Border>
+
+                            <Label Text="Ex: João Silva"
+                                   FontSize="9"
+                                   TextColor="#A6A9AE"
+                                   Margin="14,0,0,0"/>
+                        </VerticalStackLayout>
+
+
+                        <!-- TELEFONE -->
+                        <VerticalStackLayout Spacing="5">
+                            <Border HeightRequest="40"
+                                    BackgroundColor="White"
+                                    Stroke="#DADDE2"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 20">
+
+                                <Entry Placeholder="Telefone"
+                                       FontSize="13"
+                                       TextColor="#555B65"
+                                       PlaceholderColor="#858A93"
+                                       Keyboard="Telephone"
+                                       BackgroundColor="Transparent"
+                                       Margin="11,0"
+                                       ClearButtonVisibility="Never"
+                                       Text="{Binding Telefone}"
+                                       />
+                            </Border>
+
+                            <Label Text="(00) 00000-0000"
+                                   FontSize="9"
+                                   TextColor="#A6A9AE"
+                                   Margin="14,0,0,0"/>
+                        </VerticalStackLayout>
+
+
+                        <!-- E-MAIL -->
+                        <VerticalStackLayout Spacing="5">
+                            <Border HeightRequest="40"
+                                    BackgroundColor="White"
+                                    Stroke="#DADDE2"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 20">
+
+                                <Entry Placeholder="E-mail"
+                                       FontSize="13"
+                                       TextColor="#555B65"
+                                       PlaceholderColor="#858A93"
+                                       Keyboard="Email"
+                                       BackgroundColor="Transparent"
+                                       Margin="11,0"
+                                       ClearButtonVisibility="Never"
+                                       Text="{Binding Email}"
+                                       />
+                            </Border>
+
+                            <Label Text="joao@email.com.br"
+                                   FontSize="9"
+                                   TextColor="#A6A9AE"
+                                   Margin="14,0,0,0"/>
+                        </VerticalStackLayout>
+
+
+                        <!-- EMPRESA -->
+                        <VerticalStackLayout Spacing="5">
+                            <Border HeightRequest="40"
+                                    BackgroundColor="White"
+                                    Stroke="#DADDE2"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 20">
+
+                                <Entry Placeholder="Empresa"
+                                       FontSize="13"
+                                       TextColor="#555B65"
+                                       PlaceholderColor="#858A93"
+                                       BackgroundColor="Transparent"
+                                       Margin="11,0"
+                                       ClearButtonVisibility="Never"
+                                       Text="{Binding Empresa}"
+                                       />
+                            </Border>
+
+                            <Label Text="Sua Empresa"
+                                   FontSize="9"
+                                   TextColor="#A6A9AE"
+                                   Margin="14,0,0,0"/>
+                        </VerticalStackLayout>
+
+
+                        <!-- OBSERVAÇÕES -->
+                        <VerticalStackLayout Spacing="5">
+                            <Border HeightRequest="40"
+                                    BackgroundColor="White"
+                                    Stroke="#DADDE2"
+                                    StrokeThickness="1"
+                                    StrokeShape="RoundRectangle 20">
+
+                                <Entry Placeholder="Observações"
+                                       FontSize="13"
+                                       TextColor="#555B65"
+                                       PlaceholderColor="#858A93"
+                                       BackgroundColor="Transparent"
+                                       Margin="11,0"
+                                       ClearButtonVisibility="Never"
+                                       Text="{Binding Observacoes}"
+                                       />
+                            </Border>
+
+                            <Label Text="Observações"
+                                   FontSize="9"
+                                   TextColor="#A6A9AE"
+                                   Margin="14,0,0,0"/>
+                        </VerticalStackLayout>
+
+                    </VerticalStackLayout>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+
+
+        <!-- BOTÃO SALVAR -->
+        <Button Grid.Row="2"
+                Text="♡ Salvar Contato"
+                FontSize="14"
+                FontAttributes="Bold"
+                TextColor="White"
+                BackgroundColor="#FF4F5C"
+                CornerRadius="17"
+                HeightRequest="42"
+                Margin="0,14,0,0"
+                Padding="0"
+                Command="{Binding AddContactCommand}"
+                />
+
+    </Grid>
+
+</ContentPage>

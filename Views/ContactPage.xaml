@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:ContactListApp.ViewModels"
+             xmlns:models="clr-namespace:ContactListApp.Models"
+             x:Class="ContactListApp.Views.ContactPage"
+             x:DataType="vm:ContactsViewModel"
+             BackgroundColor="#F7F9FC"
+             Shell.NavBarIsVisible="False">
+
+    <Grid RowDefinitions="Auto, Auto, *, Auto">
+
+        <!-- TopBar / Header -->
+        <Grid Grid.Row="0" ColumnDefinitions="Auto, *, Auto" Padding="20, 15">
+            <ImageButton Grid.Column="0" Source="menu_icon.png" HeightRequest="24" WidthRequest="24" Background="Transparent" />
+            <Label Grid.Column="1" Text="Contatos" FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" TextColor="#111827" />
+            <ImageButton Grid.Column="2" Source="search_icon.png" HeightRequest="24" WidthRequest="24" Background="Transparent" />
+        </Grid>
+
+        <!-- Campo de Busca -->
+        <Border Grid.Row="1" Margin="20, 5, 20, 15" StrokeShape="RoundRectangle 12" StrokeThickness="0" BackgroundColor="White">
+            <Border.Shadow>
+                <Shadow Brush="Black" Offset="0,2" Radius="5" Opacity="0.05" />
+            </Border.Shadow>
+            <Grid ColumnDefinitions="Auto, *" Padding="15, 5">
+                <Image Grid.Column="0" Source="search_gray.png" HeightRequest="18" WidthRequest="18" VerticalOptions="Center" Margin="0,0,10,0" />
+                <Entry Grid.Column="1" Placeholder="Buscar contatos..." PlaceholderColor="#9CA3AF" TextColor="#111827" VerticalOptions="Center" />
+            </Grid>
+        </Border>
+
+        <!-- Lista de Contatos -->
+        <CollectionView Grid.Row="2" ItemsSource="{Binding Contacts}" Margin="20,0">
+            <CollectionView.ItemTemplate>
+                <DataTemplate x:DataType="models:ContactItem">
+                    <Grid Padding="0, 6">
+                        <Border StrokeShape="RoundRectangle 16" StrokeThickness="0" BackgroundColor="White" Padding="12">
+                            <Border.Shadow>
+                                <Shadow Brush="Black" Offset="0,2" Radius="6" Opacity="0.04" />
+                            </Border.Shadow>
+
+                            <Grid ColumnDefinitions="Auto, *, Auto, Auto" ColumnSpacing="12" VerticalOptions="Center">
+                                <!-- Avatar Fictício -->
+                                <Border Grid.Column="0" StrokeShape="RoundRectangle 25" HeightRequest="50" WidthRequest="50" StrokeThickness="0">
+                                    <Image Source="user.png" Aspect="AspectFill" />
+                                </Border>
+
+                                <!-- Nome e Telefone -->
+                                <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="2">
+                                    <Label Text="{Binding Nome}" FontSize="16" FontAttributes="Bold" TextColor="#111827" />
+                                    <Label Text="{Binding Telefone, StringFormat='+55 {0}'}" FontSize="13" TextColor="#6B7280" />
+                                </VerticalStackLayout>
+
+                                <!-- Botão Ligar -->
+                                <ImageButton Grid.Column="2" Source="phone_icon.png" BackgroundColor="#EEF2FF" CornerRadius="20" HeightRequest="40" WidthRequest="40" Padding="10" VerticalOptions="Center" />
+
+                                <!-- Botão E-mail -->
+                                <ImageButton Grid.Column="3" Source="email_icon.png" BackgroundColor="#F3F4F6" CornerRadius="20" HeightRequest="40" WidthRequest="40" Padding="10" VerticalOptions="Center" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <!-- Botão Flutuante (FAB) de Adicionar -->
+        <Button Grid.Row="2" 
+                Text="+" 
+                FontSize="28" 
+                TextColor="White"
+                BackgroundColor="#1D4ED8" 
+                CornerRadius="28"
+                HeightRequest="56" 
+                WidthRequest="56"
+                HorizontalOptions="End" 
+                VerticalOptions="End"
+                Margin="20" 
+                Command="{Binding AddContactCommand}">
+            <Button.Shadow>
+                <Shadow Brush="#1D4ED8" Offset="0,4" Radius="8" Opacity="0.4" />
+            </Button.Shadow>
+        </Button>
+
+        <!-- Aba Inferior (Bottom Navigation) -->
+        <Border Grid.Row="3" StrokeThickness="0" BackgroundColor="White" Padding="10, 8">
+            <Grid ColumnDefinitions="*, *">
+                <!-- Aba Contatos -->
+                <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" Spacing="2">
+                    <Border BackgroundColor="#DBEAFE" StrokeShape="RoundRectangle 12" Padding="20, 4">
+                        <Image Source="user_icon_blue.png" HeightRequest="20" WidthRequest="20" />
+                    </Border>
+                    <Label Text="Contatos" FontSize="11" TextColor="#1D4ED8" HorizontalOptions="Center" FontAttributes="Bold" />
+                </VerticalStackLayout>
+
+                <!-- Aba Configurações -->
+                <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" Spacing="2">
+                    <Image Source="settings_icon.png" HeightRequest="20" WidthRequest="20" Margin="0, 4" />
+                    <Label Text="Configurações" FontSize="11" TextColor="#6B7280" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Grid>
+        </Border>
+
+    </Grid>
+</ContentPage>
